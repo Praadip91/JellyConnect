@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">JellyConnect</string>
+
+    <!-- Canaux de notification -->
+    <string name="channel_service">Surveillance en arrière-plan</string>
+    <string name="channel_service_desc">Notification permanente exigée par Android pendant la surveillance de Jellyfin.</string>
+    <string name="channel_start">Lectures commencées</string>
+    <string name="channel_pause">Lectures mises en pause</string>
+    <string name="channel_resume">Lectures reprises</string>
+    <string name="channel_finish">Lectures terminées</string>
+    <string name="channel_stop">Lectures arrêtées</string>
+
+    <!-- Notification permanente -->
+    <string name="service_title">JellyConnect surveille Jellyfin</string>
+    <string name="service_idle">Aucune lecture en cours</string>
+    <plurals name="service_active">
+        <item quantity="one">%d lecture en cours</item>
+        <item quantity="other">%d lectures en cours</item>
+    </plurals>
+    <string name="service_offline">Serveur injoignable, nouvelle tentative…</string>
+    <string name="service_unauthorized">Session expirée : ouvrez JellyConnect pour vous reconnecter</string>
+
+    <!-- Événements : %1$s = utilisateur, %2$s = média -->
+    <string name="event_start">%1$s a commencé à regarder %2$s</string>
+    <string name="event_pause">%1$s a mis en pause %2$s</string>
+    <string name="event_resume">%1$s reprend %2$s</string>
+    <string name="event_finish">%1$s a terminé %2$s</string>
+    <string name="event_stop">%1$s a arrêté %2$s</string>
+    <string name="event_progress">%d %%</string>
+    <string name="events_summary">Lectures Jellyfin</string>
+</resources>

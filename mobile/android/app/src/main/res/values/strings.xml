@@ -1,0 +1,32 @@
+<resources>
+    <!-- Default language: English. French: values-fr/strings.xml. -->
+    <string name="app_name">JellyConnect</string>
+
+    <!-- Notification channels -->
+    <string name="channel_service">Background monitoring</string>
+    <string name="channel_service_desc">Persistent notification required by Android while Jellyfin is being monitored.</string>
+    <string name="channel_start">Playback started</string>
+    <string name="channel_pause">Playback paused</string>
+    <string name="channel_resume">Playback resumed</string>
+    <string name="channel_finish">Playback finished</string>
+    <string name="channel_stop">Playback stopped</string>
+
+    <!-- Persistent notification -->
+    <string name="service_title">JellyConnect is monitoring Jellyfin</string>
+    <string name="service_idle">Nothing playing</string>
+    <plurals name="service_active">
+        <item quantity="one">%d stream playing</item>
+        <item quantity="other">%d streams playing</item>
+    </plurals>
+    <string name="service_offline">Server unreachable, retrying…</string>
+    <string name="service_unauthorized">Session expired: open JellyConnect to sign in again</string>
+
+    <!-- Events: %1$s = user, %2$s = media -->
+    <string name="event_start">%1$s started watching %2$s</string>
+    <string name="event_pause">%1$s paused %2$s</string>
+    <string name="event_resume">%1$s resumed %2$s</string>
+    <string name="event_finish">%1$s finished %2$s</string>
+    <string name="event_stop">%1$s stopped %2$s</string>
+    <string name="event_progress">%d %%</string>
+    <string name="events_summary">Jellyfin playback</string>
+</resources>

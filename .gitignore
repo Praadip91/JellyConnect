@@ -1,0 +1,21 @@
+# Livraisons (APK publiés dans les releases GitHub, pas dans le dépôt)
+livraison/
+
+# Notes internes et documents de conception contenant des données personnelles
+CLAUDE.md
+.claude/
+docs/PHASE1-ANALYSE-CONCEPTION.md
+docs/PHASE1-V2-SANS-BACKEND.md
+docs/PHASE5-TESTS.md
+
+# Clés de signature et secrets (la clé de production reste hors projet)
+*.jks
+*.p12
+*.pem
+keystore.properties
+.env*
+
+# Systèmes
+.DS_Store
+Thumbs.db
+desktop.ini
