@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTP en clair autorisé pour l'adresse locale de Jellyfin (ex. http://192.168.1.50:8096).
+  Android ne sait pas limiter ce réglage à des plages d'adresses privées : c'est l'application
+  qui refuse toute adresse http:// non privée (src/api/jellyfin/url.ts). Le jeton ne circule
+  donc en clair que sur le réseau local ; une adresse publique doit être en https://.
+
+  Ce fichier remplace android:usesCleartextTraffic, que le plugin Gradle de React Native
+  force à false en release (ce qui bloquait l'adresse locale dans l'APK 1.0.3).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

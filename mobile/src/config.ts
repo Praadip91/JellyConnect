@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 
 /** Version de l'application envoyée à Jellyfin dans l'en-tête d'authentification. */
-export const APP_VERSION = '1.0.3';
+export const APP_VERSION = '1.0.4';
 export const CLIENT_NAME = 'JellyConnect';
 
 /** Nom de l'appareil (ex. « SM-F731B ») tel qu'affiché dans Jellyfin → Appareils. */

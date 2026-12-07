@@ -91,8 +91,8 @@ android {
         applicationId "fr.jellyconnect.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 13
-        versionName "1.0.3"
+        versionCode 14
+        versionName "1.0.4"
     }
     // Un APK par architecture (le Z Flip 5 utilise arm64-v8a) + un APK universel.
     splits {
@@ -124,9 +124,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // HTTP en clair autorisé pour l'adresse locale de Jellyfin (192.168.x.x).
-            // L'application refuse elle-même toute adresse http:// non privée
-            // (voir src/api/jellyfin/url.ts) : le jeton ne transite en clair que sur le LAN.
+            // HTTP en clair (adresse locale de Jellyfin) : voir res/xml/network_security_config.xml.
+            // Le plugin React Native force ce marqueur à false en release ; il n'est plus utilisé
+            // (android:networkSecurityConfig a priorité sur android:usesCleartextTraffic).
             manifestPlaceholders = [usesCleartextTraffic: "true"]
             // Clé de production ; la clé de débogage seulement sur demande explicite (APK de test).
             signingConfig jcHasReleaseKey && !jcDebugSigning ? signingConfigs.release : signingConfigs.debug
