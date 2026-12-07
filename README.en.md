@@ -45,8 +45,9 @@ JellyConnect is distributed as an APK file. Pick the one that matches your phone
 ## First launch
 
 1. **Sign in**:
-   - your server's public address (`https://…`);
-   - optionally, a local address (`http://192.168.x.x:8096`), used automatically when you are at home;
+   - your server's remote address (`https://…`), to follow it when you are away from home;
+   - a local address (`http://192.168.x.x:8096`), used automatically when you are at home;
+   - at least one of the two is required. With only a local address, monitoring works only while the phone is on the same network as the server;
    - an administrator username and password.
 2. **Notifications**: accept Android's permission request.
 3. **Battery**: Settings → Background monitoring → **Disable optimization**.

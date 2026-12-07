@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { JellyfinClient, JellyfinError } from '../api/jellyfin/client';
-import { normalizeServerUrl } from '../api/jellyfin/url';
+import { resolveServerAddresses } from '../api/jellyfin/url';
 import { Button, Card, TextField } from '../components/ui';
 import { APP_VERSION, CLIENT_NAME, deviceDisplayName } from '../config';
 import { SignInError, useAuthStore } from '../stores/authStore';
@@ -44,16 +44,11 @@ export function SetupScreen() {
     setTestResult([]);
     const lines: TestLine[] = [];
     try {
-      const ext = normalizeServerUrl(externalUrl);
-      if (!ext.ok) {
-        throw new SignInError(
-          ext.reason === 'empty'
-            ? 'urlEmpty'
-            : ext.reason === 'insecure'
-            ? 'urlInsecure'
-            : 'urlInvalid',
-        );
+      const addresses = resolveServerAddresses(externalUrl, localUrl);
+      if (!addresses.ok) {
+        throw new SignInError(addresses.error);
       }
+      const ext = { url: addresses.primaryUrl };
       const client = new JellyfinClient({
         baseUrl: ext.url,
         identity: {
@@ -87,11 +82,8 @@ export function SetupScreen() {
         }
         throw e;
       }
-      if (localUrl.trim()) {
-        const loc = normalizeServerUrl(localUrl);
-        if (!loc.ok) {
-          throw new SignInError('localUrlInvalid');
-        }
+      if (addresses.localUrl) {
+        const loc = { url: addresses.localUrl };
         try {
           const info = await client
             .withBaseUrl(loc.url, 4000)
@@ -151,6 +143,7 @@ export function SetupScreen() {
             <TextField
               label={t('setup.externalUrl')}
               placeholder={t('setup.externalUrlPlaceholder')}
+              hint={t('setup.externalUrlHint')}
               value={externalUrl}
               onChangeText={setExternalUrl}
               autoCapitalize="none"

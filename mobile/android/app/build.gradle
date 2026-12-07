@@ -91,8 +91,8 @@ android {
         applicationId "fr.jellyconnect.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 14
-        versionName "1.0.4"
+        versionCode 15
+        versionName "1.0.5"
     }
     // Un APK par architecture (le Z Flip 5 utilise arm64-v8a) + un APK universel.
     splits {

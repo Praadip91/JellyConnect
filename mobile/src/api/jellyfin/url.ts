@@ -75,3 +75,55 @@ export function normalizeServerUrl(input: string): UrlValidation {
 export function toWebSocketUrl(baseUrl: string): string {
   return baseUrl.replace(/^http/i, 'ws');
 }
+
+/** Vrai si l'adresse (http(s)://hôte…) désigne le réseau local. */
+export function isPrivateUrl(url: string): boolean {
+  const m = /^https?:\/\/([^/:?#]+)/i.exec(url.trim());
+  return m !== null && isPrivateHost(m[1] ?? '');
+}
+
+export type ServerAddresses =
+  | { ok: true; primaryUrl: string; localUrl: string | null }
+  | {
+      ok: false;
+      error: 'urlEmpty' | 'urlInvalid' | 'urlInsecure' | 'localUrlInvalid';
+    };
+
+/**
+ * Valide le couple (adresse externe, adresse locale) saisi à la connexion.
+ * Au moins une des deux est exigée. Sans adresse externe, l'adresse locale
+ * devient l'adresse principale (le serveur n'est alors joignable qu'à la maison).
+ */
+export function resolveServerAddresses(
+  externalInput: string,
+  localInput: string,
+): ServerAddresses {
+  const hasExternal = externalInput.trim().length > 0;
+  const hasLocal = localInput.trim().length > 0;
+  if (!hasExternal && !hasLocal) {
+    return { ok: false, error: 'urlEmpty' };
+  }
+  let localUrl: string | null = null;
+  if (hasLocal) {
+    const local = normalizeServerUrl(localInput);
+    if (!local.ok) {
+      return { ok: false, error: 'localUrlInvalid' };
+    }
+    localUrl = local.url;
+  }
+  if (!hasExternal) {
+    return { ok: true, primaryUrl: localUrl as string, localUrl: null };
+  }
+  const external = normalizeServerUrl(externalInput);
+  if (!external.ok) {
+    return {
+      ok: false,
+      error: external.reason === 'insecure' ? 'urlInsecure' : 'urlInvalid',
+    };
+  }
+  return {
+    ok: true,
+    primaryUrl: external.url,
+    localUrl: localUrl === external.url ? null : localUrl,
+  };
+}

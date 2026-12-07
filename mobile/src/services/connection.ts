@@ -1,4 +1,5 @@
 import { JellyfinClient } from '../api/jellyfin/client';
+import { isPrivateUrl } from '../api/jellyfin/url';
 import { LOCAL_PROBE_TIMEOUT_MS } from '../config';
 
 export type Route = 'local' | 'external';
@@ -25,5 +26,9 @@ export async function resolveBaseUrl(
       // hors du réseau local : on passe à l'adresse externe
     }
   }
-  return { baseUrl: externalUrl, route: 'external' };
+  // Adresse principale locale (aucune adresse externe saisie) : connexion locale.
+  return {
+    baseUrl: externalUrl,
+    route: isPrivateUrl(externalUrl) ? 'local' : 'external',
+  };
 }

@@ -12,6 +12,7 @@ import {
   Loading,
   SectionTitle,
 } from '../components/ui';
+import { isPrivateUrl } from '../api/jellyfin/url';
 import { APP_VERSION } from '../config';
 import { detectPlugins } from '../domain/plugins';
 import { usePlugins, useSystemInfo } from '../hooks/useServer';
@@ -21,6 +22,9 @@ import { colors, spacing, typography } from '../theme';
 export function SettingsScreen() {
   const { t } = useTranslation();
   const config = useAuthStore(s => s.config);
+  // Sans adresse externe saisie, l'adresse principale est l'adresse locale.
+  const primaryIsLocal =
+    !!config && !config.localUrl && isPrivateUrl(config.externalUrl);
   const user = useAuthStore(s => s.user);
   const route = useAuthStore(s => s.route);
   const signOut = useAuthStore(s => s.signOut);
@@ -66,11 +70,21 @@ export function SettingsScreen() {
         ) : null}
         <InfoRow
           label={t('settings.externalUrl')}
-          value={config?.externalUrl ?? '—'}
+          value={
+            !config
+              ? '—'
+              : primaryIsLocal
+              ? t('settings.none')
+              : config.externalUrl
+          }
         />
         <InfoRow
           label={t('settings.localUrl')}
-          value={config?.localUrl ?? t('settings.none')}
+          value={
+            config?.localUrl ??
+            (primaryIsLocal ? config?.externalUrl : null) ??
+            t('settings.none')
+          }
         />
         <InfoRow
           label={t('settings.route')}

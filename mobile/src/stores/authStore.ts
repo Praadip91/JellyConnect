@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { JellyfinClient, JellyfinError } from '../api/jellyfin/client';
 import type { UserDto } from '../api/jellyfin/types';
-import { normalizeServerUrl } from '../api/jellyfin/url';
+import { resolveServerAddresses } from '../api/jellyfin/url';
 import { APP_VERSION, CLIENT_NAME, deviceDisplayName } from '../config';
 import { monitor } from '../native/monitor';
 import { resolveBaseUrl, type Route } from '../services/connection';
@@ -211,24 +211,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   signIn: async form => {
     try {
-      const external = normalizeServerUrl(form.externalUrl);
-      if (!external.ok) {
-        throw new SignInError(
-          external.reason === 'empty'
-            ? 'urlEmpty'
-            : external.reason === 'insecure'
-            ? 'urlInsecure'
-            : 'urlInvalid',
-        );
+      // Au moins une adresse ; sans adresse externe, l'adresse locale devient l'adresse principale.
+      const addresses = resolveServerAddresses(form.externalUrl, form.localUrl);
+      if (!addresses.ok) {
+        throw new SignInError(addresses.error);
       }
-      let localUrl: string | null = null;
-      if (form.localUrl.trim()) {
-        const local = normalizeServerUrl(form.localUrl);
-        if (!local.ok) {
-          throw new SignInError('localUrlInvalid');
-        }
-        localUrl = local.url;
-      }
+      const external = { url: addresses.primaryUrl };
+      const localUrl = addresses.localUrl;
       const username = form.username.trim();
       if (!username) {
         throw new SignInError('usernameEmpty');

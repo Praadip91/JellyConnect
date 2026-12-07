@@ -13,8 +13,9 @@ JellyConnect surveille votre serveur Jellyfin depuis votre téléphone Android :
 ## Premier lancement
 
 1. **Connexion** :
-   - adresse externe `https://…` ;
-   - adresse locale facultative `http://192.168.x.x:8096`, utilisée automatiquement à la maison ;
+   - adresse externe `https://…`, pour suivre le serveur hors de chez vous ;
+   - adresse locale `http://192.168.x.x:8096`, utilisée automatiquement à la maison ;
+   - il faut au moins l'une des deux. Avec l'adresse locale seule, la surveillance ne fonctionne que lorsque le téléphone est sur le même réseau que le serveur ;
    - identifiant et mot de passe administrateur.
 
    Le mot de passe n'est jamais enregistré : seul un jeton d'accès est conservé, chiffré dans le stockage sécurisé du téléphone.

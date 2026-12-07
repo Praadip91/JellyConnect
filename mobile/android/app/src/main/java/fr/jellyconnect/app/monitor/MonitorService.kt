@@ -215,7 +215,8 @@ class MonitorService : Service() {
       route = "local"
       return JellyfinApi(s, t, local)
     }
-    route = "external"
+    // Sans adresse externe saisie, l'adresse principale est l'adresse locale.
+    route = if (isPrivateUrl(s.externalUrl)) "local" else "external"
     return JellyfinApi(s, t, s.externalUrl)
   }
 
@@ -559,4 +560,19 @@ class MonitorService : Service() {
       }
     }
   }
+}
+
+/** Vrai si l'adresse désigne le réseau local (mêmes règles que src/api/jellyfin/url.ts). */
+internal fun isPrivateUrl(url: String): Boolean {
+  val host = Regex("^https?://([^/:?#]+)", RegexOption.IGNORE_CASE)
+    .find(url.trim())?.groupValues?.get(1)?.lowercase() ?: return false
+  if (host == "localhost" || host.endsWith(".local") || host.endsWith(".lan") || host.endsWith(".home.arpa")) {
+    return true
+  }
+  return listOf(
+    Regex("^10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"),
+    Regex("^192\\.168\\.\\d{1,3}\\.\\d{1,3}$"),
+    Regex("^172\\.(1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}$"),
+    Regex("^127\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"),
+  ).any { it.matches(host) }
 }

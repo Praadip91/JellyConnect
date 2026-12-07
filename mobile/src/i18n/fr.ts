@@ -23,7 +23,9 @@ export const fr = {
     displayNamePlaceholder: 'Mon Jellyfin',
     externalUrl: 'Adresse externe (https)',
     externalUrlPlaceholder: 'https://jellyfin.exemple.fr',
-    localUrl: 'Adresse locale (facultative)',
+    externalUrlHint:
+      "Facultative si vous indiquez une adresse locale : la surveillance ne fonctionnera alors qu'à la maison.",
+    localUrl: 'Adresse locale',
     localUrlPlaceholder: 'http://192.168.1.50:8096',
     localUrlHint:
       'Utilisée automatiquement quand le téléphone est sur le même réseau que le serveur.',
@@ -43,7 +45,7 @@ export const fr = {
       "Ce compte n'est plus administrateur. Reconnectez-vous avec un compte administrateur.",
   },
   errors: {
-    urlEmpty: "Saisissez l'adresse du serveur.",
+    urlEmpty: "Saisissez l'adresse externe ou l'adresse locale du serveur.",
     urlInvalid: 'Adresse invalide.',
     urlInsecure:
       'Une adresse publique doit utiliser https:// : le jeton ne doit jamais circuler en clair sur Internet.',

@@ -25,7 +25,9 @@ export const en: Translations = {
     displayNamePlaceholder: 'My Jellyfin',
     externalUrl: 'Remote address (https)',
     externalUrlPlaceholder: 'https://jellyfin.example.com',
-    localUrl: 'Local address (optional)',
+    externalUrlHint:
+      'Optional if you enter a local address: monitoring will then only work at home.',
+    localUrl: 'Local address',
     localUrlPlaceholder: 'http://192.168.1.50:8096',
     localUrlHint:
       'Used automatically when the phone is on the same network as the server.',
@@ -45,7 +47,7 @@ export const en: Translations = {
       'This account is no longer an administrator. Sign in with an administrator account.',
   },
   errors: {
-    urlEmpty: 'Enter the server address.',
+    urlEmpty: 'Enter the server’s remote or local address.',
     urlInvalid: 'Invalid address.',
     urlInsecure:
       'A public address must use https://: the token must never travel unencrypted over the Internet.',
